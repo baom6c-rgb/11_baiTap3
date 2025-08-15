@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <title> Dãy Fibonacci</title>
+</head>
+<body>
+<h3>20 số Fibonacci đầu tiên:</h3>
+<div id="result"></div>
+
+<script>
+    let so1 = 0, so2 = 1;
+    let ketQua = so1 + ", " + so2;
+
+    for (let i = 3; i <= 20; i++) {
+        let soTiepTheo = so1 + so2;
+        ketQua += ", " + soTiepTheo;
+        so1 = so2;
+        so2 = soTiepTheo;
+    }
+
+    document.getElementById("result").innerHTML = ketQua;
+</script>
+</body>
+</html>

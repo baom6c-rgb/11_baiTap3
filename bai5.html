@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <title>Tổng 20 số Fibonacci đầu tiên</title>
+</head>
+<body>
+<h3>Tổng 20 số Fibonacci đầu tiên:</h3>
+<div id="result"></div>
+
+<script>
+    let so1 = 1, so2 = 1;
+    let tong = so1 + so2; // cộng 2 số đầu tiên
+    let count = 2;        // đã có 2 số
+
+    while (count < 20) {
+        let soTiepTheo = so1 + so2;
+        tong += soTiepTheo; // cộng vào tổng
+        so1 = so2;
+        so2 = soTiepTheo;
+        count++;
+    }
+
+
+    document.getElementById("result").innerHTML = tong;
+</script>
+</body>
+</html>

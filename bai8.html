@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <title>Game đoán số</title>
+</head>
+<body>
+<button onclick="choi()">Chơi</button>
+
+<script>
+    function choi() {
+        let min = parseInt(prompt("Nhập số nhỏ nhất trong khoảng:"));
+        let max = parseInt(prompt("Nhập số lớn nhất trong khoảng:"));
+
+
+        if (isNaN(min) || isNaN(max) || min >= max) {
+            alert("Khoảng không hợp lệ!");
+            return;
+        }
+
+
+        let soNgauNhien = Math.floor(Math.random() * (max - min + 1)) + min;
+        let soLanDoan = 0;
+        let doanDung = false;
+
+
+        while (soLanDoan < 3 && !doanDung) {
+            let duDoan = parseInt(prompt(`Lần ${soLanDoan + 1}: Nhập số bạn đoán:`));
+
+            if (isNaN(duDoan)) {
+                alert("Vui lòng nhập một số!");
+                continue;
+            }
+
+            soLanDoan++;
+
+            if (duDoan === soNgauNhien) {
+                alert(" Chúc mừng! Bạn đã đoán đúng!");
+                doanDung = true;
+            } else if (duDoan > soNgauNhien) {
+                alert("Số bạn đoán LỚN hơn số bí mật.");
+            } else {
+                alert("Số bạn đoán NHỎ hơn số bí mật.");
+            }
+        }
+
+        if (!doanDung) {
+            alert(` Bạn đã hết lượt! Số bí mật là: ${soNgauNhien}`);
+        }
+    }
+</script>
+</body>
+</html>

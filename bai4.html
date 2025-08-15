@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <title>Số Fibonacci đầu tiên chia hết cho 5</title>
+</head>
+<body>
+<h3>Số Fibonacci đầu tiên chia hết cho 5:</h3>
+<div id="result"></div>
+
+<script>
+    let so1 = 0, so2 = 1;
+    let soTiepTheo;
+
+    while (true) {
+        soTiepTheo = so1 + so2;
+        if (soTiepTheo % 5 === 0 && soTiepTheo !== 0) {
+            document.getElementById("result").innerHTML = soTiepTheo;
+            break;
+        }
+        so1 = so2;
+        so2 = soTiepTheo;
+    }
+</script>
+</body>
+</html>
